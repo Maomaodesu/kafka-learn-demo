@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(timeout 30s mvn spring-boot:run:*)",
+      "Bash(mysql:*)",
+      "Bash(find:*)",
+      "Bash(mvn clean compile:*)",
+      "Bash(timeout 10s mvn spring-boot:run:*)",
+      "Bash(timeout 15s mvn spring-boot:run:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker-compose up:*)",
+      "Bash(mvn spring-boot:run:*)",
+      "Bash(curl:*)"
+    ],
+    "deny": []
+  }
+}

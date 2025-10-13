@@ -1,0 +1,7 @@
+-- 创建message表用于存储Kafka消息
+CREATE TABLE IF NOT EXISTS message (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键ID',
+    content VARCHAR(255) NOT NULL COMMENT '消息内容',
+    topic VARCHAR(100) NOT NULL COMMENT 'Kafka主题',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间'
+) COMMENT='Kafka消息存储表';

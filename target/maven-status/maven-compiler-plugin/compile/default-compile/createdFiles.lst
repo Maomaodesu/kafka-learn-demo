@@ -1,0 +1,8 @@
+com\example\kafkademo\KafkaDemoApplication.class
+com\example\kafkademo\mapper\MessageMapper.class
+com\example\kafkademo\controller\KafkaController.class
+com\example\kafkademo\entity\Message.class
+com\example\kafkademo\config\KafkaConfig.class
+com\example\kafkademo\service\KafkaConsumerService.class
+com\example\kafkademo\config\MybatisPlusConfig.class
+com\example\kafkademo\service\KafkaProducerService.class
