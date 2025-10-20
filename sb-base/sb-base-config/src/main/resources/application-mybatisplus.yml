@@ -1,0 +1,10 @@
+mybatis-plus:
+  map-underscore-to-camel-case: true
+  type-enums-package: cn.j3code.*.enums
+  global-config:
+   db-config:
+    logic-delete-value: 1 # 删除标记为1
+    logic-not-delete-value: 0 #未删除标记为0
+
+# cn.j3code.config.enums,cn.j3code.user.enums,
+#mybatis-plus.configuration.log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

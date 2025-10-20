@@ -1,0 +1,5 @@
+spring:
+  redis:
+    host: ${sb.host}
+    port: ${sb.redis-port}
+    password: ${REDIS_PASSWORD}

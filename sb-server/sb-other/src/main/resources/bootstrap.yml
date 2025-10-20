@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: sb-other
+
+#默认使用9623端口
+server:
+  port: 9633

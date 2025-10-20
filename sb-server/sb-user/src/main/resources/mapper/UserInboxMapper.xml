@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.j3code.user.mapper.UserInboxMapper">
+
+    <resultMap id="BaseResultMap" type="cn.j3code.user.po.UserInbox">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="uuid" column="uuid" jdbcType="VARCHAR"/>
+            <result property="messageType" column="message_type" jdbcType="TINYINT"/>
+            <result property="itemId" column="item_id" jdbcType="BIGINT"/>
+            <result property="serviceMessageType" column="service_message_type" jdbcType="TINYINT"/>
+            <result property="fromUserId" column="from_user_id" jdbcType="BIGINT"/>
+            <result property="toUserId" column="to_user_id" jdbcType="BIGINT"/>
+            <result property="readPositionId" column="read_position_id" jdbcType="BIGINT"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,uuid,message_type,
+        item_id,service_message_type,from_user_id,
+        to_user_id,read_position_id,create_time
+    </sql>
+
+    <select id="getUserMessageReadPosition" resultType="java.lang.Long">
+        SELECT read_position_id FROM sb_user_inbox
+        WHERE
+            to_user_id = #{userId}
+          AND message_type = #{type}
+          AND read_position_id > 0
+            order by id desc
+            limit 1
+    </select>
+    <select id="getUserMessageCount" resultType="java.lang.Integer">
+        select
+        count(*)
+        from
+        sb_user_inbox
+        where
+        to_user_id = #{userId}
+        and message_type = #{type}
+        <if test="readPositionId != null and readPositionId > 0">
+        AND id &gt; #{readPositionId}
+        </if>
+    </select>
+    <select id="page" resultType="cn.j3code.config.vo.feign.community.UserMessageVO">
+        SELECT
+            a.*,
+            b.avatar_url,
+            b.nick_name
+        FROM sb_user_inbox a
+                 LEFT JOIN sb_user b ON a.from_user_id = b.id
+        WHERE a.to_user_id = #{request.userId}
+          AND message_type = #{request.messageTypeValue}
+        order by a.id desc
+    </select>
+</mapper>

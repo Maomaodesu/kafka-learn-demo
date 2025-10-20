@@ -1,0 +1,12 @@
+spring:
+  profiles:
+    active: main,nacos,actuator
+  security: # 监控系统登录账号密码
+    user:
+      name: j3code
+      password: 123456
+
+  cloud:
+    nacos:
+      discovery:
+        register-enabled: false #监控服务端不向 nacos 注册自己

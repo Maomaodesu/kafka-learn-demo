@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: sb-monitoring
+
+#默认使用9640端口
+server:
+  port: 9640

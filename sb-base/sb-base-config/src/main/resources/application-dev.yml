@@ -1,0 +1,49 @@
+sb:
+  # 你的环境地址，如：localhost
+  host: ENC(cESmny2YOdqcYNEBmUCNUogJLOhmf5XaFrC/ERR5OlGaFpYfVIWzjMtBHUI22BEj)
+  # 你的数据库端口
+  mysql-port: 3306
+  # nacos端口
+  nacos-port: ENC(sXRB5Z4DD4W8LjplEYGE/R6THAD3Yee7A9C5umRpaiOToCZznqN0iBjrHpw/ARlU)
+  # redis端口
+  redis-port: ENC(f2tcahincqmqsxEffvNLCVJJRdv6A3Ek1bft3M6jsW6X1geh/p19UEavLQQvvouk)
+  # druid控制台访问密码
+  druid-password: ENC(s4pqk4zcbnCXVkHToIb7qpprPpTCugQI7bQ6uYTGgvpWNt9YT/8ZsTYeZZZMIGCL)
+  # druid控制台访问路径
+  druid-url-mapper: "/sb-druid/*"
+  #  rocketmq 双主双从同步刷新集群
+  mq-host1: ENC(512bK67v7E7Q0R3BscXEqJQzZv+RWGY1JNrvQ8/XP4gfmXB6I7rng1FRsz52Wu0B)
+  mq-port1: ENC(P1GPowsAj9UyeaO6EXTTVlKl7qIL67t457Xmb/X41KS+vi286sFecjYWT2WycAP2)
+  mq-host2: ENC(GzRrouBHTVyYFSre2YbKcfwMqQkYW0b/3P+nfZnlhNLtCExNAaWadol0giLpFY4S)
+  mq-port2: ENC(eKsyKCNUl59u6Sztz3PWrBuUF9U82ccYnJyuKgElnQ2ozrqTGjOIgIiTO1RQd/16)
+
+#nacos
+nacos:
+  #dev，nacos命名空间
+  namespace: ec6e51a2-823c-4921-bcd1-00158f7c97f2
+#database
+DB_HOST: ${sb.host}:${sb.mysql-port}
+# dev，数据库名称
+DB_NAME: small-boss-dev
+#数据库用户
+DB_USERNAME: root
+#数据库密码
+DB_PASSWORD: ENC(s4pqk4zcbnCXVkHToIb7qpprPpTCugQI7bQ6uYTGgvpWNt9YT/8ZsTYeZZZMIGCL)
+#redis密码
+REDIS_PASSWORD: ENC(s4pqk4zcbnCXVkHToIb7qpprPpTCugQI7bQ6uYTGgvpWNt9YT/8ZsTYeZZZMIGCL)
+
+
+#可配置变量值，ParameterConfig 类
+sb.parameter:
+  #  authLogo:
+  #  feignLogLevel:
+  # 小程序 appid
+  # appid:
+  # 小程序密钥
+  # secret:
+  # 商户开通费用 300
+  # expense:
+
+MQ_NAME_SERVER: ${sb.mq-host1}:${sb.mq-port1};${sb.mq-host2}:${sb.mq-port2}
+# 这个值和 RocketMQConstants 文件的 GROUP 属性 值一致
+MQ_GROUP: small-boss

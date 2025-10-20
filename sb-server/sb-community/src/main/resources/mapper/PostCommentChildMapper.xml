@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.j3code.community.mapper.PostCommentChildMapper">
+
+    <resultMap id="BaseResultMap" type="cn.j3code.community.po.PostCommentChild">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="parentId" column="parent_id" jdbcType="BIGINT"/>
+            <result property="replyId" column="reply_id" jdbcType="BIGINT"/>
+            <result property="userId" column="user_id" jdbcType="BIGINT"/>
+            <result property="content" column="content" jdbcType="VARCHAR"/>
+            <result property="likeCount" column="like_count" jdbcType="INTEGER"/>
+            <result property="isPublisher" column="is_publisher" jdbcType="TINYINT"/>
+            <result property="isDelete" column="is_delete" jdbcType="TINYINT"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,parent_id,reply_id,
+        user_id,content,like_count,
+        is_publisher,is_delete,create_time
+    </sql>
+    <select id="twoCommentPage" resultType="cn.j3code.community.api.v1.vo.CommentVO">
+        SELECT
+        *
+        FROM sb_post_comment_child
+        WHERE is_delete = 0
+        AND item_id = #{request.itemId}
+        AND parent_id = #{request.parentId}
+        <if test="request.itemIdBefore != null">
+            and create_time &lt; (select create_time from sb_post_comment_child where id = #{request.itemIdBefore})
+            and id != #{request.itemIdBefore}
+        </if>
+        order by create_time asc
+    </select>
+</mapper>

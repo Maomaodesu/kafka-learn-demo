@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.j3code.merchant.mapper.AliPayConfigMapper">
+
+    <resultMap id="BaseResultMap" type="cn.j3code.merchant.po.AliPayConfig">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="merchantId" column="merchant_id" jdbcType="BIGINT"/>
+            <result property="appId" column="app_id" jdbcType="VARCHAR"/>
+            <result property="privateKey" column="private_key" jdbcType="VARCHAR"/>
+            <result property="alipayPublicKey" column="alipay_public_key" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,merchant_id,app_id,
+        private_key,alipay_public_key,create_time,
+        update_time
+    </sql>
+</mapper>

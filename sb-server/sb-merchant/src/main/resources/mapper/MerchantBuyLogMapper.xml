@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.j3code.merchant.mapper.MerchantBuyLogMapper">
+
+    <resultMap id="BaseResultMap" type="cn.j3code.merchant.po.MerchantBuyLog">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="userId" column="user_id" jdbcType="BIGINT"/>
+            <result property="orderNumber" column="order_number" jdbcType="VARCHAR"/>
+            <result property="serviceYear" column="service_year" jdbcType="INTEGER"/>
+            <result property="money" column="money" jdbcType="DOUBLE"/>
+            <result property="payStatus" column="pay_status" jdbcType="INTEGER"/>
+            <result property="payType" column="pay_type" jdbcType="INTEGER"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_id,order_number,
+        service_year,money,pay_status,
+        pay_type,create_time,update_time
+    </sql>
+</mapper>

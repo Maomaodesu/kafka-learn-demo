@@ -1,0 +1,18 @@
+send.sms:
+  # 短信应用 appid
+  sms-sdk-app-id: ENC(75qTzCHxmETnWGGCELUa3KHscdyrMeVXfUF/z5nM5fpOi7ysllefWD4JWXCI/anY)
+  # 云 API 的 SecretId
+  secret-id: ENC(X7Uu6Y0QD6aCeUmNhyqv1jcr8fSN+fqM/FSP/rqhM+6pkbte2LW5gR3wntsm24n3NAg6sIwBC3pqm1lSNWwElc3iuGe3lE4L/k3zih+EstM=)
+  # 云 API 的 SecretKey
+  secret-key: ENC(ui3jqYJpyTRtPAizYdtll2Zc1EVzUjK28vjTyD+t3AIydQO6I+JQOVacc5+NJVybsbFptELswKhY55OQLW+BKfujNTOYEM/zb4CMi+AK80w=)
+  # 签名内容
+  sign-name: 小夹子个人网
+  # 短信模板id不是在这里配置，而是在这个枚举类中：SendSmsTypeEnum
+
+
+# 如果自己没有备案域名，就无法获取短信发送的相关功能
+# 请在此处配置你自己的短信服务参数
+#  sms-sdk-app-id: YOUR_SMS_APP_ID
+#  secret-id: YOUR_SECRET_ID
+#  secret-key: YOUR_SECRET_KEY
+#  sign-name: YOUR_SIGN_NAME

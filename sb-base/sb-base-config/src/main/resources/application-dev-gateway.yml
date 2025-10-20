@@ -1,0 +1,52 @@
+spring:
+  cloud:
+    # cn.j3code.gateway 网关
+    gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      default-filters:
+        - name: IpRequestRateLimiter
+          args:
+            key-resolver: "#{@ipKeyResolver}"
+            redis-rate-limiter.replenishRate: 10 #字段为令牌桶恢复速度，即每秒访问个数
+            redis-rate-limiter.burstCapacity: 40 #字段为令牌桶大小，即峰值流量来临时最大可访问数
+      routes:
+        - id: sb-user
+          uri: http://127.0.0.1:9621/
+          predicates:
+            - Path=/sb-user/**
+          filters:
+            # 1表示过滤一个路径
+            - StripPrefix=1
+        - id: sb-merchant
+          uri: http://127.0.0.1:9622/
+          predicates:
+            - Path=/sb-merchant/**
+          filters:
+            # 1表示过滤一个路径
+            - StripPrefix=1
+        - id: sb-other
+          uri: http://127.0.0.1:9623/
+          predicates:
+            - Path=/sb-other/**
+          filters:
+            # 1表示过滤一个路径
+            - StripPrefix=1
+        - id: sb-order
+          uri: http://127.0.0.1:9624/
+          predicates:
+            - Path=/sb-order/**
+          filters:
+            # 1表示过滤一个路径
+            - StripPrefix=1
+        - id: sb-community
+          uri: http://127.0.0.1:9625/
+          predicates:
+            - Path=/sb-community/**
+          filters:
+            # 1表示过滤一个路径
+            - StripPrefix=1

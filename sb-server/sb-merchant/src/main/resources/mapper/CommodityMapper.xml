@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.j3code.merchant.mapper.CommodityMapper">
+
+    <resultMap id="BaseResultMap" type="cn.j3code.merchant.po.Commodity">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="merchantId" column="merchant_id" jdbcType="BIGINT"/>
+        <result property="name" column="name" jdbcType="VARCHAR"/>
+        <result property="headUrl" column="head_url" jdbcType="VARCHAR"/>
+        <result property="charge" column="is_charge" jdbcType="TINYINT"/>
+        <result property="type" column="type" jdbcType="VARCHAR"/>
+        <result property="description" column="description" jdbcType="VARCHAR"/>
+        <result property="content" column="content" jdbcType="VARCHAR"/>
+        <result property="delist" column="is_delist" jdbcType="TINYINT"/>
+        <result property="delete" column="is_delete" jdbcType="TINYINT"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id
+        ,merchant_id,name,
+        head_url,is_charge,type,
+        description,content,is_delist,
+        is_delete,create_time,update_time
+    </sql>
+    <select id="homeCommodityPage" resultType="cn.j3code.merchant.api.v1.vo.HomeCommodityVO">
+        SELECT c.* FROM (
+            SELECT
+            a.id,
+            a.merchant_id,
+            a.name,
+            a.description,
+            a.price,
+            b.merchant_name AS merchant_name,
+            b.head_view_url AS head_view_url,
+            a.head_url,
+            a.is_charge AS charge,
+            a.type,
+            a.views,
+            a.create_time
+            FROM sb_commodity a
+            LEFT JOIN sb_merchant b ON a.merchant_id = b.id
+            <where>
+                AND a.is_delist = 0
+                AND a.is_delete = 0
+                <if test="query.commodityName != null and query.commodityName != ''">
+                    AND a.name LIKE CONCAT('%',#{query.commodityName},'%')
+                </if>
+                <if test="query.commodityType != null and query.commodityType != ''">
+                    AND a.type LIKE CONCAT('%',#{query.commodityType},'%')
+                </if>
+                <if test="query.charge != null">
+                    AND a.is_charge = #{query.charge}
+                </if>
+                <if test="query.merchantId != null">
+                    AND a.merchant_id = #{query.merchantId}
+                </if>
+            </where>
+        ) c
+        <where>
+            <if test="query.merchantName != null and query.merchantName != ''">
+                AND c.merchant_name LIKE CONCAT('%',#{query.merchantName},'%')
+            </if>
+        </where>
+    </select>
+    <select id="merchantCommodityPage" resultType="cn.j3code.merchant.api.v1.vo.MerchantCommodityVO">
+        SELECT *,
+        is_charge AS `charge`,
+        is_delist AS delist,
+        is_delete AS `delete`
+        FROM sb_commodity
+        WHERE merchant_id = #{query.merchantId}
+        AND is_delete = 0
+        <if test="query.commodityName != null and query.commodityName != ''">
+            AND name LIKE CONCAT('%',#{query.commodityName},'%')
+        </if>
+        <if test="query.charge != null">
+            AND is_charge = #{query.charge}
+        </if>
+        <if test="query.delist != null">
+            AND is_delist = #{query.delist}
+        </if>
+    </select>
+    <select id="homeCommodity40PageIds" resultType="java.lang.Long">
+        SELECT c.* FROM (
+        SELECT
+        a.id,
+        b.merchant_name AS merchant_name,
+        a.price,
+        a.views,
+        a.create_time
+        FROM sb_commodity a
+        LEFT JOIN sb_merchant b ON a.merchant_id = b.id
+        <where>
+            AND a.is_delist = 0
+            AND a.is_delete = 0
+            <if test="query.commodityName != null and query.commodityName != ''">
+                AND a.name LIKE CONCAT('%',#{query.commodityName},'%')
+            </if>
+            <if test="query.commodityType != null and query.commodityType != ''">
+                AND a.type LIKE CONCAT('%',#{query.commodityType},'%')
+            </if>
+            <if test="query.charge != null">
+                AND a.is_charge = #{query.charge}
+            </if>
+            <if test="query.merchantId != null">
+                AND a.merchant_id = #{query.merchantId}
+            </if>
+        </where>
+        ) c
+        <where>
+            <if test="query.merchantName != null and query.merchantName != ''">
+                AND c.merchant_name LIKE CONCAT('%',#{query.merchantName},'%')
+            </if>
+        </where>
+    </select>
+    <select id="homeCommodityByIds" resultType="cn.j3code.merchant.api.v1.vo.HomeCommodityVO">
+        SELECT
+        a.id,
+        a.merchant_id,
+        a.name,
+        a.description,
+        a.price,
+        b.merchant_name AS merchant_name,
+        b.head_view_url AS head_view_url,
+        a.head_url,
+        a.is_charge AS charge,
+        a.type,
+        a.views,
+        a.create_time
+        FROM sb_commodity a
+        LEFT JOIN sb_merchant b ON a.merchant_id = b.id
+        WHERE a.id IN
+        <foreach collection="query.dataIds" open="(" close=")" separator="," item="id">
+            #{id}
+        </foreach>
+    </select>
+    <select id="getForSaleCommodityNumber" resultType="java.lang.Integer">
+        select
+            count(*)
+        from
+            sb_commodity
+        where is_delete = 0
+            and merchant_id = #{request.merchantId}
+<!--          <if test="request.startTime != null">-->
+<!--              and DATE_FORMAT(create_time, '%Y-%m-%d') &gt;= #{request.startTime}-->
+<!--          </if>-->
+<!--          <if test="request.endTime != null">-->
+<!--              and DATE_FORMAT(create_time, '%Y-%m-%d') &lt;= #{request.endTime}-->
+<!--          </if>-->
+    </select>
+    <select id="getCommodityLookNumber" resultType="java.lang.Integer">
+        select
+        sum(views)
+        from
+        sb_commodity
+        where is_delete = 0
+        and merchant_id = #{request.merchantId}
+    </select>
+</mapper>

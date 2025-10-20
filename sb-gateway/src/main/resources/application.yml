@@ -1,0 +1,22 @@
+spring:
+  profiles:
+    active: main,nacos,redis,dev-gateway,actuator
+
+# 忽略 url 拦截
+sb.global-filter:
+  ignoreUrlSet:
+    - /getCaptcha
+    - /sendSms
+    - /register
+    - /loginBySms
+    - /loginByPassword
+    - /sb-druid
+    - /open-api
+    - /adminLogin
+    - /resource/image
+    - /homeCommodityPage
+    - /homeCommodityInfo
+    - /commodityTypePage
+    - /comment/page
+    - /coupon/infoById
+  authorization: Authorization

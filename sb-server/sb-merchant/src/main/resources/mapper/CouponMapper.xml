@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.j3code.merchant.mapper.CouponMapper">
+
+    <resultMap id="BaseResultMap" type="cn.j3code.merchant.po.Coupon">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="merchantId" column="merchant_id" jdbcType="BIGINT"/>
+            <result property="commodityId" column="commodity_id" jdbcType="BIGINT"/>
+            <result property="money" column="money" jdbcType="DECIMAL"/>
+            <result property="number" column="number" jdbcType="INTEGER"/>
+            <result property="startTime" column="start_time" jdbcType="TIMESTAMP"/>
+            <result property="endTime" column="end_time" jdbcType="TIMESTAMP"/>
+            <result property="isEffective" column="is_effective" jdbcType="TINYINT"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,remark,merchant_id,
+        commodity_id,money,number,
+        start_time,end_time,is_effective,
+        create_time,update_time
+    </sql>
+    <select id="getCouponCreateInfoById" resultType="cn.j3code.config.vo.feign.coupon.CouponCreateRequest">
+        SELECT
+            b.merchant_name AS merchantName,
+            b.head_view_url AS merchantAvatarUrl,
+            c.name AS commodityName
+        FROM sb_coupon a
+                 LEFT JOIN sb_merchant b ON a.merchant_id = b.id
+                 LEFT JOIN sb_commodity c ON a.commodity_id = c.id
+        WHERE a.id = #{id}
+    </select>
+</mapper>

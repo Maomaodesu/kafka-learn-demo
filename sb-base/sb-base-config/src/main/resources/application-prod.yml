@@ -1,0 +1,18 @@
+sb:
+  host: ENC(1fHqntDo2ht9xE0zoq9FN77qsdKNS1UjUBLYkKgfPlDlTQFptbqqbdOsTnfvMonB)
+  mysql-port: 3306
+  nacos-port: ENC(sXRB5Z4DD4W8LjplEYGE/R6THAD3Yee7A9C5umRpaiOToCZznqN0iBjrHpw/ARlU)
+  redis-port: ENC(f2tcahincqmqsxEffvNLCVJJRdv6A3Ek1bft3M6jsW6X1geh/p19UEavLQQvvouk)
+  druid-password: ENC(s4pqk4zcbnCXVkHToIb7qpprPpTCugQI7bQ6uYTGgvpWNt9YT/8ZsTYeZZZMIGCL)
+  druid-url-mapper: "/ap-druid/*"
+#nacos
+nacos:
+  #dev
+  namespace: eda10919-a8b7-4f71-94e5-c0b959e8971b
+#database
+DB_HOST: ${sb.host}:${sb.mysql-port}
+# devp
+DB_NAME: small-boss
+DB_USERNAME: root
+DB_PASSWORD: ENC(s4pqk4zcbnCXVkHToIb7qpprPpTCugQI7bQ6uYTGgvpWNt9YT/8ZsTYeZZZMIGCL)
+REDIS_PASSWORD: ENC(s4pqk4zcbnCXVkHToIb7qpprPpTCugQI7bQ6uYTGgvpWNt9YT/8ZsTYeZZZMIGCL)

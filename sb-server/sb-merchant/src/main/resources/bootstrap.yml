@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: sb-merchant
+
+#默认使用9622端口
+server:
+  port: 9622

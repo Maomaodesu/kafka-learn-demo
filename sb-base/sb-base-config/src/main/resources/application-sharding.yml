@@ -1,0 +1,108 @@
+# 官方配置：https://shardingsphere.apache.org/document/5.2.0/cn/user-manual/shardingsphere-jdbc/yaml-config/mode/
+# 使用 sharding-sphere 之前，记得把 druid 相关的依赖去掉
+# （druid 和 sharding-sphere 会冲突，用 sharding-sphere 默认的数据源即可）
+spring:
+  sharding-sphere:
+    props:
+      # sql 日志打印
+      sql-show: true
+    datasource:
+      # 数据源名称，多数据源以逗号分隔
+      names: db0
+      db0:
+        type: com.zaxxer.hikari.HikariDataSource
+        driverClassName: com.mysql.cj.jdbc.Driver
+        jdbcUrl: jdbc:mysql://${DB_HOST}/${DB_NAME}?useUnicode=true&useSSL=false&characterEncoding=utf8&allowMultiQueries=true&serverTimezone=Asia/Shanghai
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+    mode:
+      # 单机模式
+      type: Standalone
+    rules:
+      sharding:
+        tables:
+          # 逻辑表的名称
+          sb_user_inbox:
+            # 数据节点配置，采用Groovy表达式(必须是 $-> 这种形式)
+            actual-data-nodes: db0.sb_user_inbox_$->{0..9}
+            table-strategy:
+              # 用于单分片键的标准分片场景
+              standard:
+                sharding-column: to_user_id
+                # 分片算法名字（必须是中划线，下划线不行，坑）
+                sharding-algorithm-name: sb-user-inbox-inline
+            key-generate-strategy: # 主键生成策略
+              column: id  # 主键列
+              key-generator-name: snowflake  # 策略算法名称(推荐使用雪花算法)
+          sb_like:
+            # 数据节点配置，采用Groovy表达式(必须是 $-> 这种形式)
+            actual-data-nodes: db0.sb_like_$->{0..9}
+            table-strategy:
+              # 用于单分片键的标准分片场景
+              standard:
+                sharding-column: item_id
+                # 分片算法名字（必须是中划线，下划线不行，坑）
+                sharding-algorithm-name: sb-like-inline
+            key-generate-strategy: # 主键生成策略
+              column: id  # 主键列
+              key-generator-name: snowflake  # 策略算法名称(推荐使用雪花算法)
+          sb_user_follow:
+            # 数据节点配置，采用Groovy表达式(必须是 $-> 这种形式)
+            actual-data-nodes: db0.sb_user_follow_$->{0..9}
+            table-strategy:
+              # 用于单分片键的标准分片场景
+              standard:
+                sharding-column: user_id
+                # 分片算法名字（必须是中划线，下划线不行，坑）
+                sharding-algorithm-name: sb-user-follow-inline
+            key-generate-strategy: # 主键生成策略
+              column: id  # 主键列
+              key-generator-name: snowflake  # 策略算法名称(推荐使用雪花算法)
+          sb_user_follower:
+            # 数据节点配置，采用Groovy表达式(必须是 $-> 这种形式)
+            actual-data-nodes: db0.sb_user_follower_$->{0..9}
+            table-strategy:
+              # 用于单分片键的标准分片场景
+              standard:
+                sharding-column: user_id
+                # 分片算法名字（必须是中划线，下划线不行，坑）
+                sharding-algorithm-name: sb-user-follower-inline
+            key-generate-strategy: # 主键生成策略
+              column: id  # 主键列
+              key-generator-name: snowflake  # 策略算法名称(推荐使用雪花算法)
+          sb_coupon_log:
+            # 数据节点配置，采用Groovy表达式(必须是 $-> 这种形式)
+            actual-data-nodes: db0.sb_coupon_log_$->{0..9}
+            table-strategy:
+              # 用于单分片键的标准分片场景
+              standard:
+                sharding-column: coupon_id
+                # 分片算法名字（必须是中划线，下划线不行，坑）
+                sharding-algorithm-name: sb-coupon-log-inline
+            key-generate-strategy: # 主键生成策略
+              column: id  # 主键列
+              key-generator-name: snowflake  # 策略算法名称(推荐使用雪花算法)
+        key-generators:
+          snowflake:
+            type: SNOWFLAKE
+        sharding-algorithms:
+          sb-user-inbox-inline:
+            type: INLINE
+            props:
+              algorithm-expression: sb_user_inbox_$->{to_user_id % 10}
+          sb-like-inline:
+            type: INLINE
+            props:
+              algorithm-expression: sb_like_$->{item_id % 10}
+          sb-user-follow-inline:
+            type: INLINE
+            props:
+              algorithm-expression: sb_user_follow_$->{user_id % 10}
+          sb-user-follower-inline:
+            type: INLINE
+            props:
+              algorithm-expression: sb_user_follower_$->{user_id % 10}
+          sb-coupon-log-inline:
+            type: INLINE
+            props:
+              algorithm-expression: sb_coupon_log_$->{coupon_id % 10}

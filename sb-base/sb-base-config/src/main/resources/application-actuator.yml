@@ -1,0 +1,21 @@
+# 服务监控管理配置
+management:
+  endpoints:
+    jmx:
+      exposure:
+        include: '*'
+    web:
+      exposure:
+        # 暴露所有的监控端点 # 如果一个服务需要被监控 那么就要讲自身的一些情况(一些信息接口)暴露出去
+        include: '*'
+  endpoint:
+    health:
+      show-details: always
+
+    logfile:
+      #添加开启 admin 的日志监控 Copy to clipboardErrorCopied（Linux 需要单独更换）
+      external-file: /myAPP/pc/small-boss/logs/${spring.application.name}.log
+  metrics:
+    tags:
+      application: ${spring.application.name}
+

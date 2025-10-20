@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: sb-user
+
+#默认使用9621端口
+server:
+  port: 9621

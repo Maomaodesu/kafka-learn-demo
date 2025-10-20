@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: sb-order
+
+#默认使用9624端口
+server:
+  port: 9624

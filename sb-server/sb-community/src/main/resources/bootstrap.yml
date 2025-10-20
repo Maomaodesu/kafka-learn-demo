@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: sb-community
+
+#默认使用9625端口
+server:
+  port: 9625

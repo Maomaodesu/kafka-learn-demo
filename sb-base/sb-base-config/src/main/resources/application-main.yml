@@ -1,0 +1,8 @@
+spring:
+  config:
+    # 本地，找到这个配置文件，去配置相关数据
+    import: application-dev.yml
+    # 线上
+#    import: application-prod.yml
+    # 虚拟机
+#    import: application-vm2.yml

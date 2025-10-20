@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.j3code.community.mapper.PostMapper">
+
+    <sql id="Base_Column_List">
+        id,user_id,content,
+        img_url_list,like_count,is_delete,
+        create_time
+    </sql>
+
+    <resultMap id="postMap" type="cn.j3code.community.po.Post" autoMapping="true">
+        <id property="id" column="id"></id>
+        <result property="imgUrlList" column="img_url_list" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+    </resultMap>
+
+    <resultMap id="postVOMap" type="cn.j3code.community.api.v1.vo.PostVO" autoMapping="true"
+               extends="postMap">
+    </resultMap>
+
+    <sql id="pageSql">
+        select * from sb_post
+        <where>
+            and is_delete  = 0
+            <if test="request.postId != null">
+                and id = #{request.postId}
+            </if>
+            <if test="request.postIdBefore != null">
+                and create_time &lt; (select create_time from sb_post where id = #{request.postIdBefore})
+                and id != #{request.postIdBefore}
+            </if>
+        </where>
+    </sql>
+
+    <select id="page" resultMap="postVOMap">
+        select * from sb_post
+        <where>
+            and is_delete  = 0
+            <if test="request.postId != null">
+                and id = #{request.postId}
+            </if>
+            <if test="request.postIdBefore != null">
+                and create_time &lt; (select create_time from sb_post where id = #{request.postIdBefore})
+                and id != #{request.postIdBefore}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+    <select id="pageLikeCount" resultMap="postVOMap">
+        select * from sb_post
+        <where>
+            and is_delete  = 0
+            <if test="request.postId != null">
+                and id = #{request.postId}
+            </if>
+            <if test="request.postIdBefore != null">
+                and like_count &lt;= (select like_count from sb_post where id = #{request.postIdBefore})
+                and create_time &lt;= (select create_time from sb_post where id = #{request.postIdBefore})
+                and id &lt; #{request.postIdBefore}
+            </if>
+        </where>
+        order by like_count desc,create_time desc,id desc
+    </select>
+    <select id="getUserPostLikeCount" resultType="java.lang.Integer">
+        select sum(like_count) from sb_post where is_delete = 0 and user_id = #{userId}
+    </select>
+    <select id="getPostCommentCount" resultType="java.lang.Integer">
+        SELECT COUNT(item_id) FROM (
+        SELECT
+        item_id
+        FROM sb_post_comment_parent
+        WHERE item_id = #{postVOId}
+
+        UNION ALL
+
+        SELECT
+        item_id
+        FROM sb_post_comment_child
+        WHERE item_id = #{postVOId}
+        ) a
+    </select>
+</mapper>
